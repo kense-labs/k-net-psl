@@ -1,0 +1,8 @@
+{
+  "scope": "Public Suffix List (PSL) 规则匹配：支持普通后缀、通配符 *.rule 与例外 !rule，并计算可注册域 eTLD+1。",
+  "domain": "普通规则、通配符规则、例外规则覆盖、裸后缀与非法域名组合。",
+  "mutant": [
+    "host_labels <= best_labels",
+    "host_labels < best_labels"
+  ]
+}
