@@ -1,6 +1,6 @@
 namespace net_psl;
 import std;
-import .internal.core;
+import .internal.net_psl_core;
 
 struct PslResult {
     ok:            bool = false,
@@ -26,7 +26,7 @@ fn domain_suffix(
     var hs:          i64[16] = [0; 16];
     var he:          i64[16] = [0; 16];
     var host_labels: i64     = 0;
-    if !core::split_labels(host, hs, he, host_labels) {
+    if !net_psl_core::split_labels(host, hs, he, host_labels) {
         return PslResult { ok: false, rc: 1, .. };
     }
     var best_labels: i64 = 1; // default prevailing '*' rule = TLD
@@ -39,7 +39,7 @@ fn domain_suffix(
             if i > start {
                 let line = rules[start..i];
                 var exc = false;
-                let m = core::match_rule(host, hs, he, host_labels, line, exc);
+                let m = net_psl_core::match_rule(host, hs, he, host_labels, line, exc);
                 if m > 0 {
                     let eff_len = if exc { m + 1 } else { m };
                     if exc && (!best_exc || eff_len > best_rule_len) {
