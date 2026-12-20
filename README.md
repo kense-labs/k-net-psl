@@ -1,6 +1,6 @@
 # k-net-psl
 
-K0416 · 公共后缀表 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0416 · 公共后缀表 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Public Suffix List (PSL) 规则匹配：支持普通后缀、通配符 *.rule 与例外 !rule，并计算可注册域 eTLD+1。
 
@@ -11,7 +11,7 @@ Public Suffix List (PSL) 规则匹配：支持普通后缀、通配符 *.rule �
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import net_psl;`：
 
 ```sh
-k add kense-labs/k-net-psl --version "^0.1.0"
+k add kense-labs/k-net-psl --version "^0.1.1"
 k lock
 k audit
 ```
