@@ -25,5 +25,11 @@ fn main() {
     // 03: isolated replay
     let r4 = net_psl::domain_suffix(rules, "app.kense.github.io", suf, reg);
     assert(r4.ok && suf[..] == "github.io" && reg[..] == "kense.github.io");
+    // diagnostic coverage
+    assert(net_psl::psl_diagnostic(0) == "ok");
+    assert(net_psl::psl_diagnostic(1) == "invalid_host_domain");
+    assert(net_psl::psl_diagnostic(2) == "bare_public_suffix_not_registrable");
+    assert(net_psl::psl_diagnostic(99) == "unknown_psl_error");
+    assert(net_psl::psl_diagnostic(-1) == "unknown_psl_error");
     print("E2E OK");
 }
