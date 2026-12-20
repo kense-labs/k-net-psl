@@ -60,7 +60,8 @@ fn domain_suffix(
         return PslResult { ok: false, rc: 2, suffix_labels: best_labels, registrable: false, exception_hit: best_exc };
     }
     let suf_start = hs[host_labels - best_labels];
-    let reg_start = hs[host_labels - best_labels - 1];
+    let reg_idx = if host_labels > best_labels { host_labels - best_labels - 1 } else { 0 };
+    let reg_start = hs[reg_idx];
     suffix_out.clear();
     for i in suf_start..host.len {
         var c = host[i];
