@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `3061b33df575d30af1a948f47556f5a45ca73936`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a7ac7d8fef074c506f6afcbb888c9c0f002adf8a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Public Suffix List (PSL) 规则匹配：支持普通后缀、通配符 *.rule 与例外 !rule，并计算可注册域 eTLD+1。
 - [独立判据及枚举](model.k) 生成 12 个观察值，期望为真的有 5 个，为假的有 7 个。
 - 输入边界为普通规则、通配符规则、例外规则覆盖、裸后缀与非法域名组合。
