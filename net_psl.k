@@ -10,7 +10,7 @@ struct PslResult {
     exception_hit: bool = false,
 }
 
-fn psl_diagnostic(rc: i64) -> const u8[:] {
+inline fn psl_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_host_domain"; }
     if rc == 2 { return "bare_public_suffix_not_registrable"; }
@@ -59,9 +59,9 @@ fn domain_suffix(
     if host_labels <= best_labels {
         return PslResult { ok: false, rc: 2, suffix_labels: best_labels, registrable: false, exception_hit: best_exc };
     }
-    let suf_start = hs[host_labels - best_labels];
+    let suf_start = hs[(host_labels - best_labels) & 15];
     let reg_idx = if host_labels > best_labels { host_labels - best_labels - 1 } else { 0 };
-    let reg_start = hs[reg_idx];
+    let reg_start = hs[(reg_idx) & 15];
     suffix_out.clear();
     for i in suf_start..host.len {
         var c = host[i];
